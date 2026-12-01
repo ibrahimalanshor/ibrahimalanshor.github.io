@@ -193,5 +193,25 @@
     "id": "draft.dev/learn",
     "name": "Technical Content Marketing Blog - Draft.dev",
     "url": "https://draft.dev/learn"
+  },
+  {
+    "id": "kentcdodds.com/blog",
+    "name": "The Kent C. Dodds Blog",
+    "url": "https://kentcdodds.com/blog"
+  },
+  {
+    "id": "rachelandrew.co.uk/archives",
+    "name": "Blog | Rachel Andrew",
+    "url": "https://rachelandrew.co.uk/archives"
+  },
+  {
+    "id": "davidwalsh.name",
+    "name": "David Walsh Blog - Home",
+    "url": "https://davidwalsh.name"
+  },
+  {
+    "id": "taniarascia.com",
+    "name": "Blog | Tania Rascia",
+    "url": "https://taniarascia.com"
   }
 ]

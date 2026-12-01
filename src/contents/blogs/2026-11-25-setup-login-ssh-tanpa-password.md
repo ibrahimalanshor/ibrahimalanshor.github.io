@@ -1,7 +1,7 @@
 ---
 slug: setup-login-ssh-tanpa-password
 title: "Setup Login SSH Tanpa Password"
-description: "wscat adalah tool yang dapat digunakan untuk testing koneksi web socket"
+description: "SSH adalah cara aman untuk mengelola server dari jarak jauh (misal komputer sendiri)."
 tag: [server]
 date: 2026-11-25
 thumbnail: ./images/setup-login-ssh-tanpa-password/thumbnail.png
