@@ -6,7 +6,6 @@ import BlogList from "../../components/BlogList.astro";
 import Link from "../../components/Link.astro";
 import Badge from "../../components/Badge.astro";
 import { getPosts } from "../../utils";
-import Input from "../../components/Input.astro";
 
 const posts = await getPosts()
 const tags = [...new Set(posts.flatMap(post => post.data.tag))]
@@ -25,8 +24,6 @@ const page = {
 				Blog
 			</h1>
 		</Prose>
-
-		<Input placeholder="Cari artikel..." />
 
 		<div class="mb-4 flex flex-wrap gap-2">
 			{tags.map(tag => <Badge tag="a" href={`/tags/${tag}`} clickable>{tag}</Badge>)}

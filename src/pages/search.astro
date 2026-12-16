@@ -1,0 +1,27 @@
+---
+import { Icon } from "astro-icon/components";
+import Prose from "../components/Prose.astro";
+import Default from "../layouts/Default.astro";
+import Input from "../components/Input.astro";
+import BlogRow from "../components/BlogRow.astro";
+---
+
+<Default title="Pencarian" titleAppend description="Cari artikel berdasarkan nama atau kata kunci konten.">
+    <main>
+        <Prose tag="header">
+            <h1 class="flex items-center gap-2">
+                <Icon name={'twemoji:magnifying-glass-tilted-left'} />
+                Pencarian
+            </h1>
+        </Prose>
+
+        <Input placeholder="Cari artikel..." />
+
+        <ol class="space-y-4 mb-4">
+        </ol>
+
+        <template id="blog-row">
+            <BlogRow asTemplate />
+        </template>
+    </main>
+</Default>
