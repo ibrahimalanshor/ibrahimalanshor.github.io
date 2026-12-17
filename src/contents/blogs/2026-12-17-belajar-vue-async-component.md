@@ -9,8 +9,8 @@ thumbnail: ./images/belajar-vue-async-component/thumbnail.png
 
 Dibutuhkan fitur statistik di dashboard pengguna. Statistik memiliki beberapa item tergantung role pengguna, contohnya:
 
-- **Admin:** Total pengguna, total transaksi, total pendapatan, total produk, total pesanan.
-- **User:** Total pesanan saya, total transaksi saya, total pengeluaran saya, pesanan diproses, pesanan selesai.
+- __Admin:__ Total pengguna, total transaksi, total pendapatan, total produk, total pesanan.
+- __User:__ Total pesanan saya, total transaksi saya, total pengeluaran saya, pesanan diproses, pesanan selesai.
 
 Setiap role statistik dijadikan component yang berbeda:
 
@@ -19,7 +19,7 @@ Setiap role statistik dijadikan component yang berbeda:
 
 Component statistik kemudian diimport dan dirender sesuai role pengguna di halaman Dashboard.
 
-```html
+```vue
 <script setup>
 import AdminStats from './components/AdminStats.vue'
 import UserStats from './components/UserStats.vue'
@@ -36,6 +36,8 @@ import { user } from './auth.js'
 ```
 
 Hasil kode di atas akan berjalan sesuai ekspektasi.
+
+![Dashboard Per Role](./images/belajar-vue-async-component/dashboard-role.gif)
 
 ## Masalah
 
@@ -54,7 +56,7 @@ Solusi tersebut bisa dilakukan dengan Async Component.
 
 ## Async Component
 
-Async component adalah component yang hanya diload ketika component dirender.
+[Async component](https://vuejs.org/guide/components/async.html) adalah component yang hanya diload ketika component dirender.
 
 Async component tidak ikut dibundle di component lain yang menggunakannya.
 
@@ -80,7 +82,7 @@ const AdminStats = defineAsyncComponent(() =>
 
 Cara render componentnya tetap sama:
 
-```html
+```vue
 <AdminStats v-if="user.role === 'admin'" />
 ```
 
@@ -88,7 +90,7 @@ Cara render componentnya tetap sama:
 
 Async component adalah solusi dari masalah di atas. Setiap component statistik role diimport dengan async component di halaman dashboard.
 
-```html
+```vue
 <script setup>
 import { user } from './auth.js'
 
@@ -125,4 +127,4 @@ Ada beberapa fitur tambahan async component yang layak dicoba:
 - Delay.
 - Suspense.
 
-Baca lebih lengkapnya di https://vuejs.org/guide/components/async.html
+Baca lebih lengkapnya di [Async Components | Vue.js](https://vuejs.org/guide/components/async.html).
