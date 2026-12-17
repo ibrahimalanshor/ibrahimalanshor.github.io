@@ -15,9 +15,9 @@ import BlogRow from "../components/BlogRow.astro";
             </h1>
         </Prose>
 
-        <Input placeholder="Cari artikel..." />
+        <Input placeholder="Cari artikel..." id="search" />
 
-        <ol class="space-y-4 mb-4">
+        <ol class="space-y-4 mb-4" id="search-result">
         </ol>
 
         <template id="blog-row">
@@ -25,3 +25,52 @@ import BlogRow from "../components/BlogRow.astro";
         </template>
     </main>
 </Default>
+
+<script>
+    const search = document.querySelector('#search')
+    const searchResult = document.querySelector('#search-result')
+    const template = document.querySelector('#blog-row') as HTMLTemplateElement
+
+    if (search && template && searchResult) {
+        search.addEventListener('input', e => {
+            const value = (e.target as HTMLInputElement).value
+            const foundArticles = [
+                {
+                    date: '10 Mei',
+                    tags: ['css', 'html'],
+                    url: '/',
+                    title: 'josjis'
+                },
+                {
+                    date: '10 Mei',
+                    tags: ['css', 'html'],
+                    url: '/',
+                    title: 'josjis'
+                }
+            ]
+            
+            const ol = document.createDocumentFragment()
+
+            foundArticles.forEach(article => {
+                const clone = document.importNode(template.content, true)
+
+                const date = clone.querySelector('[data-role="date"]') as HTMLSpanElement
+                const link = clone.querySelector('[data-role="link"]') as HTMLAnchorElement
+
+                date.textContent = article.date
+
+                article.tags.forEach(tag => {
+                    const tagClone = clone.querySelector('[data-role="tag"]') as HTMLSpanElement
+                    tagClone.textContent = tag
+                })
+
+                link.href = article.url
+                link.textContent = article.title
+
+                ol.appendChild(clone)                
+            })
+
+            searchResult.replaceChildren(ol)
+        })
+    }
+</script>
