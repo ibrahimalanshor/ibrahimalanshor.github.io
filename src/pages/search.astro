@@ -42,10 +42,10 @@ import BlogRow from "../components/BlogRow.astro";
                     title: 'josjis'
                 },
                 {
-                    date: '10 Mei',
-                    tags: ['css', 'html'],
+                    date: '12 Mei',
+                    tags: ['js', 'html'],
                     url: '/',
-                    title: 'josjis'
+                    title: 'Yaman'
                 }
             ]
             
@@ -53,16 +53,27 @@ import BlogRow from "../components/BlogRow.astro";
 
             foundArticles.forEach(article => {
                 const clone = document.importNode(template.content, true)
+                const tagTemplate = clone.querySelector('#blog-tag') as HTMLTemplateElement
 
                 const date = clone.querySelector('[data-role="date"]') as HTMLSpanElement
                 const link = clone.querySelector('[data-role="link"]') as HTMLAnchorElement
+                const tags = clone.querySelector('[data-role="tags"]') as HTMLDivElement
 
                 date.textContent = article.date
 
+                const tagClones = document.createDocumentFragment()
+
                 article.tags.forEach(tag => {
-                    const tagClone = clone.querySelector('[data-role="tag"]') as HTMLSpanElement
-                    tagClone.textContent = tag
+                    const tagClone = document.importNode(tagTemplate.content, true)
+
+                    const link = tagClone.querySelector('a') as HTMLAnchorElement
+
+                    link.textContent = tag
+
+                    tagClones.appendChild(tagClone)
                 })
+
+                tags.appendChild(tagClones)
 
                 link.href = article.url
                 link.textContent = article.title
