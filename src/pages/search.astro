@@ -17,7 +17,7 @@ import BlogRow from "../components/BlogRow.astro";
 
         <Input placeholder="Cari artikel..." id="search" />
 
-        <ol class="space-y-4 mb-4" id="search-result">
+        <ol class="space-y-4" id="search-result">
         </ol>
 
         <template id="blog-row">
@@ -27,27 +27,18 @@ import BlogRow from "../components/BlogRow.astro";
 </Default>
 
 <script>
+    loadArticles()
+
     const search = document.querySelector('#search')
     const searchResult = document.querySelector('#search-result')
     const template = document.querySelector('#blog-row') as HTMLTemplateElement
 
+    let articles: { dateFormatted: string, tags: string[], url: string, title: string }[] = []
+
     if (search && template && searchResult) {
         search.addEventListener('input', e => {
-            const value = (e.target as HTMLInputElement).value
-            const foundArticles = [
-                {
-                    date: '10 Mei',
-                    tags: ['css', 'html'],
-                    url: '/',
-                    title: 'josjis'
-                },
-                {
-                    date: '12 Mei',
-                    tags: ['js', 'html'],
-                    url: '/',
-                    title: 'Yaman'
-                }
-            ]
+            const value = (e.target as HTMLInputElement).value.toLowerCase().replace(' ', '')
+            const foundArticles = value === '' ? [] : articles.filter(article => article.title.toLowerCase().replace(' ', '').indexOf(value) !== -1)
             
             const ol = document.createDocumentFragment()
 
@@ -59,7 +50,7 @@ import BlogRow from "../components/BlogRow.astro";
                 const link = clone.querySelector('[data-role="link"]') as HTMLAnchorElement
                 const tags = clone.querySelector('[data-role="tags"]') as HTMLDivElement
 
-                date.textContent = article.date
+                date.textContent = article.dateFormatted
 
                 const tagClones = document.createDocumentFragment()
 
@@ -83,5 +74,13 @@ import BlogRow from "../components/BlogRow.astro";
 
             searchResult.replaceChildren(ol)
         })
+    }
+
+    async function loadArticles() {
+        const res = await fetch(`/search-index`)
+
+        if (res.ok) {
+            articles = await res.json()
+        }
     }
 </script>
