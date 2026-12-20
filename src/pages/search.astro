@@ -78,6 +78,7 @@ import BlogRow from "../components/BlogRow.astro";
 
                     const link = tagClone.querySelector('a') as HTMLAnchorElement
 
+                    link.href = `/tag/${tag}`
                     link.textContent = tag
 
                     tagClones.appendChild(tagClone)
