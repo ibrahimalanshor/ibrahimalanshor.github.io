@@ -17,6 +17,8 @@ import BlogRow from "../components/BlogRow.astro";
 
         <Input placeholder="Cari artikel..." id="search" />
 
+        <p id="search-empty" class="text-neutral-500 dark:text-neutral-400">Hasil tidak ditemukan.</p>
+
         <ol class="space-y-4" id="search-result">
         </ol>
 
@@ -31,6 +33,7 @@ import BlogRow from "../components/BlogRow.astro";
 
     const search = document.querySelector('#search')
     const searchResult = document.querySelector('#search-result')
+    const searchEmpty = document.querySelector('#search-empty') as HTMLParagraphElement
     const template = document.querySelector('#blog-row') as HTMLTemplateElement
 
     let articles: { dateFormatted: string, tags: string[], url: string, title: string }[] = []
@@ -38,8 +41,24 @@ import BlogRow from "../components/BlogRow.astro";
     if (search && template && searchResult) {
         search.addEventListener('input', e => {
             const value = (e.target as HTMLInputElement).value.toLowerCase().replace(' ', '')
-            const foundArticles = value === '' ? [] : articles.filter(article => article.title.toLowerCase().replace(' ', '').indexOf(value) !== -1)
-            
+
+            if (!value) {
+                searchResult.innerHTML = ''
+                searchEmpty.classList.add('hidden')
+                
+                return
+            }
+
+            const foundArticles = articles.filter(article => article.title.toLowerCase().replace(' ', '').indexOf(value) !== -1)
+           
+            if (!foundArticles.length) {
+                searchResult.innerHTML = ''
+                searchEmpty.classList.remove('hidden')
+                
+                return
+            } 
+
+            searchEmpty.classList.add('hidden')
             const ol = document.createDocumentFragment()
 
             foundArticles.forEach(article => {
