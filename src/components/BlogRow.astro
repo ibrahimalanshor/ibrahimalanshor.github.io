@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import dayjs from 'dayjs'
+import Link from './Link.astro'
+
+type Props = {
+    asTemplate: false
+    post: CollectionEntry<'blog'>
+} | {
+    asTemplate: true
+    post?: null
+}
+
+const { post, asTemplate } = Astro.props
+---
+
+<li class="flex flex-wrap gap-x-2 items-center">
+    <span class="text-sm text-neutral-500 dark:text-neutral-400" data-role="date">{asTemplate ? '' : dayjs(post.data.date).format('DD MMM')}</span>
+    <span class="w-1 h-1 bg-neutral-200 rounded-full dark:bg-neutral-600"></span>
+    <div class="flex gap-x-2" data-role="tags">
+    {asTemplate
+        ? <template id="blog-tag">
+            <a data-role="tag" href="" class="text-sm text-neutral-500 dark:text-neutral-400 hover:text-sky-700 dark:hover:text-neutral-300"></a>
+        </template>
+        : post.data.tag.map(tag => <a href={`/tags/${tag}`} class="text-sm text-neutral-500 dark:text-neutral-400 hover:text-sky-700 dark:hover:text-neutral-300">
+            {tag}
+        </a>)
+    }
+    </div>
+    <div class="w-full">
+        <Link data-role="link" href={asTemplate ? '' : `/blog/${post.id}`} class="font-medium" color="light">{asTemplate ? '' : post.data.title}</Link>
+    </div>
+</li>

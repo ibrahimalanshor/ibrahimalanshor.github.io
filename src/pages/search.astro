@@ -1,0 +1,106 @@
+---
+import { Icon } from "astro-icon/components";
+import Prose from "../components/Prose.astro";
+import Default from "../layouts/Default.astro";
+import Input from "../components/Input.astro";
+import BlogRow from "../components/BlogRow.astro";
+---
+
+<Default title="Pencarian" titleAppend description="Cari artikel berdasarkan nama atau kata kunci konten.">
+    <main>
+        <Prose tag="header">
+            <h1 class="flex items-center gap-2">
+                <Icon name={'twemoji:magnifying-glass-tilted-left'} />
+                Pencarian
+            </h1>
+        </Prose>
+
+        <Input placeholder="Cari artikel..." id="search" />
+
+        <p id="search-empty" class="text-neutral-500 dark:text-neutral-400">Hasil tidak ditemukan.</p>
+
+        <ol class="space-y-4" id="search-result">
+        </ol>
+
+        <template id="blog-row">
+            <BlogRow asTemplate />
+        </template>
+    </main>
+</Default>
+
+<script>
+    loadArticles()
+
+    const search = document.querySelector('#search')
+    const searchResult = document.querySelector('#search-result')
+    const searchEmpty = document.querySelector('#search-empty') as HTMLParagraphElement
+    const template = document.querySelector('#blog-row') as HTMLTemplateElement
+
+    let articles: { dateFormatted: string, tags: string[], url: string, title: string }[] = []
+
+    if (search && template && searchResult) {
+        search.addEventListener('input', e => {
+            const value = (e.target as HTMLInputElement).value.toLowerCase().replace(' ', '')
+
+            if (!value) {
+                searchResult.innerHTML = ''
+                searchEmpty.classList.add('hidden')
+                
+                return
+            }
+
+            const foundArticles = articles.filter(article => article.title.toLowerCase().replace(' ', '').indexOf(value) !== -1)
+           
+            if (!foundArticles.length) {
+                searchResult.innerHTML = ''
+                searchEmpty.classList.remove('hidden')
+                
+                return
+            } 
+
+            searchEmpty.classList.add('hidden')
+            const ol = document.createDocumentFragment()
+
+            foundArticles.forEach(article => {
+                const clone = document.importNode(template.content, true)
+                const tagTemplate = clone.querySelector('#blog-tag') as HTMLTemplateElement
+
+                const date = clone.querySelector('[data-role="date"]') as HTMLSpanElement
+                const link = clone.querySelector('[data-role="link"]') as HTMLAnchorElement
+                const tags = clone.querySelector('[data-role="tags"]') as HTMLDivElement
+
+                date.textContent = article.dateFormatted
+
+                const tagClones = document.createDocumentFragment()
+
+                article.tags.forEach(tag => {
+                    const tagClone = document.importNode(tagTemplate.content, true)
+
+                    const link = tagClone.querySelector('a') as HTMLAnchorElement
+
+                    link.href = `/tag/${tag}`
+                    link.textContent = tag
+
+                    tagClones.appendChild(tagClone)
+                })
+
+                tags.appendChild(tagClones)
+
+                link.href = article.url
+                link.textContent = article.title
+
+                ol.appendChild(clone)                
+            })
+
+            searchResult.replaceChildren(ol)
+        })
+    }
+
+    async function loadArticles() {
+        const res = await fetch(`/search-index`)
+
+        if (res.ok) {
+            articles = await res.json()
+        }
+    }
+</script>
