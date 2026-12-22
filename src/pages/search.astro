@@ -17,7 +17,7 @@ import BlogRow from "../components/BlogRow.astro";
 
         <Input placeholder="Cari artikel..." id="search" />
 
-        <p id="search-empty" class="text-neutral-500 dark:text-neutral-400">Hasil tidak ditemukan.</p>
+        <p id="search-empty" class="hidden text-neutral-500 dark:text-neutral-400">Hasil tidak ditemukan.</p>
 
         <ol class="space-y-4" id="search-result">
         </ol>
@@ -78,7 +78,7 @@ import BlogRow from "../components/BlogRow.astro";
 
                     const link = tagClone.querySelector('a') as HTMLAnchorElement
 
-                    link.href = `/tag/${tag}`
+                    link.href = `/tags/${tag}`
                     link.textContent = tag
 
                     tagClones.appendChild(tagClone)
