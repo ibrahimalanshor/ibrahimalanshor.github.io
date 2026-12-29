@@ -17,6 +17,10 @@ export default defineConfig({
         allowedHosts: true
       }
   },
-
-  integrations: [icon(), mdx(), sitemap()]
+  integrations: [icon(), mdx(), sitemap()],
+  markdown: {
+    shikiConfig: {
+      theme: 'dark-plus'
+    }
+  }
 });

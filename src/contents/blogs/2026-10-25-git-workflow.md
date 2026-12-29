@@ -7,7 +7,7 @@ date: 2026-10-25
 thumbnail: ./images/git-workflow/thumbnail.png
 ---
 
-<div class="flex justify-center [&_img]:border [&_img]:border-black">
+<div class="flex justify-center [&_img]:border [&_img]:border-neutral-800">
 
 ![Git Workflow](./images/git-workflow/git-workflow.svg)
 
