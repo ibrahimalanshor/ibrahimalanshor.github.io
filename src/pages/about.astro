@@ -89,11 +89,11 @@ const contacts = [
         <Section title="Riwayat Pekerjaan">
             <ol class="space-y-4">
                 {works.map(work => <li class="space-y-0.5">
-                    <p class="text-sm text-neutral-500 dark:text-neutral-400">{work.start} s.d {work.end ?? 'Sekarang'}</p>
+                    <p class="text-sm text-neutral-500 dark:text-muted">{work.start} s.d {work.end ?? 'Sekarang'}</p>
                     <p class="font-medium">{work.name}</p>
-                    <p class="text-neutral-500 dark:text-neutral-400 flex items-center gap-2">
+                    <p class="text-neutral-500 dark:text-muted flex items-center gap-2">
                         <span>{work.company}</span>
-                        <span class="w-1 h-1 bg-neutral-200 rounded-full dark:bg-neutral-600"></span>
+                        <span class="w-1 h-1 bg-neutral-200 rounded-full dark:bg-badge"></span>
                         <span>{work.location}</span>
                     </p>
                 </li>)}

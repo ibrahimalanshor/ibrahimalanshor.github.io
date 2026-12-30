@@ -17,6 +17,18 @@
     --color-neutral-100: #f1f4e7;
     --color-sky-300: #FF7F11;
 
+    --color-dark: #262626;
+    --color-card: #313131;
+    --color-tag: #3c3c3c;
+    --color-badge: #474747;
+    --color-line: #474747;
+    --color-hint: #727272;
+    --color-light: #fcfdfa;
+    --color-body: #e2e8ce;
+    --color-link: #ACBFA4;
+    --color-muted: #b5baa5;
+    --color-primary: #FF7F11;
+
     @keyframes slide {
         from {
             transform: translateY(-12px);
@@ -31,5 +43,5 @@
 }
 
 .astro-code {
-    @apply bg-neutral-800! text-neutral-100!;
+    @apply bg-card! text-light!;
 }

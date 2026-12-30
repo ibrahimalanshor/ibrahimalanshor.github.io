@@ -21,9 +21,9 @@ const { Content } = await render(post)
 <Default title={post.data.title} description={post.data.description} image={post.data.thumbnail ? post.data.thumbnail.src : null}>
     <Prose>
         <p class="flex items-center gap-2">
-          <span class="text-sm text-neutral-500 dark:text-neutral-400">{dayjs(post.data.date).format('DD MMMM YYYY')}</span>
-          <span class="w-1 h-1 bg-neutral-200 rounded-full dark:bg-neutral-600"></span>
-          {post.data.tag.map(tag => <a href={`/tags/${tag}`} class="text-sm text-neutral-500 dark:text-neutral-400">{tag}</a>)}
+          <span class="text-sm text-neutral-500 dark:text-muted">{dayjs(post.data.date).format('DD MMMM YYYY')}</span>
+          <span class="w-1 h-1 bg-neutral-200 rounded-full dark:bg-badge"></span>
+          {post.data.tag.map(tag => <a href={`/tags/${tag}`} class="text-sm">{tag}</a>)}
         </p>
         <h1>{post.data.title}</h1>
         <Content />
