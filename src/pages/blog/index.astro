@@ -9,6 +9,11 @@ import { getPosts } from "../../utils";
 
 const posts = await getPosts()
 const tags = [...new Set(posts.flatMap(post => post.data.tag))]
+	.map(name => ({
+		name,
+		count: posts.filter(post => post.data.tag.includes(name)).length
+	}))
+	.sort((a, b) => b.count - a.count)
 
 const page = {
 	data: posts.slice(0, 10),
@@ -21,12 +26,12 @@ const page = {
 		<Prose tag="header">
 			<h1 class="flex items-center gap-2">
 				<Icon name={'twemoji:writing-hand'} />
-				Blog
+				Blog ({posts.length})
 			</h1>
 		</Prose>
 
 		<div class="mb-4 flex flex-wrap gap-2">
-			{tags.map(tag => <Badge tag="a" href={`/tags/${tag}`} clickable>{tag}</Badge>)}
+			{tags.map(tag => <Badge tag="a" href={`/tags/${tag.name}`} clickable>{tag.name} ({tag.count})</Badge>)}
 		</div>
 		
 		<BlogList posts={page.data} />

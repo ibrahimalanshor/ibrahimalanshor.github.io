@@ -25,7 +25,7 @@ const posts = await getCollection('blog', post => post.data.tag.includes(tag))
 		<Prose tag="header">
 			<h1 class="flex items-center gap-2">
 				<Icon name={'twemoji:writing-hand'} />
-				Blog Kategori {tag}
+				Blog Kategori {tag} ({posts.length})
 			</h1>
 		</Prose>
 		
